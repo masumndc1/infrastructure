@@ -1,0 +1,39 @@
+---
+# check the battery charge and if it is currently charging or not
+# grep . /sys/class/power_supply/BAT*/{capacity,status}
+- hosts: laptops
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Create the systemd service
+      copy:
+        dest: /etc/systemd/system/battery-limit.service
+        mode: "0644"
+        content: |
+          [Unit]
+          Description=Limit battery charge to {{ charge_limit }}%
+
+          [Service]
+          Type=oneshot
+          ExecStart=/bin/sh -c 'for f in /sys/class/power_supply/BAT*/charge_control_end_threshold; do [ -e "$f" ] || continue; echo {{ charge_limit }} > "$f"; done'
+
+          [Install]
+          WantedBy=multi-user.target
+
+    - name: Enable and apply the limit
+      systemd_service:
+        name: battery-limit.service
+        enabled: true
+        state: restarted
+        daemon_reload: true
+
+    - name: Read the limits
+      shell: grep -H . /sys/class/power_supply/BAT*/charge_control_end_threshold
+      register: limits
+      changed_when: false
+      failed_when: false
+
+    - name: Show the limits
+      debug:
+        var: limits.stdout_lines

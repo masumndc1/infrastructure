@@ -5,7 +5,7 @@
   ignore_errors: true
 
   vars:
-    - clean_incus_node: false
+    clean_incus_node: false
 
   tasks:
     - name: stop all instances

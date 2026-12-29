@@ -1,0 +1,21 @@
+---
+- hosts: images
+  become: yes
+  gather_facts: true
+  ignore_errors: true
+
+  tasks:
+    - name: get list of all images
+      command:
+        cmd: 'incus image list -f csv'
+      register: image_list
+      changed_when: false
+
+    - name: locally have vm type images
+      command:
+        cmd: 'incus image copy images:{{ item.image }} local: --vm --alias {{ item.name }}'
+      when:
+        - ansible_facts['architecture'] == 'x86_64'
+        - "item.name not in image_list.stdout"
+      with_items:
+        - "{{ vm_images }}"

@@ -1,6 +1,9 @@
 # use this like following
 # incus launch images:ubuntu/noble/cloud sys-ubu24-dev9 < ubuntu_cloudinit.yml
 config:
+  limits.cpu: "1"
+  limits.memory: 1GiB
+  security.secureboot: "false"
   cloud-init.user-data: |
     #cloud-config
     users:

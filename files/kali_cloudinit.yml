@@ -1,6 +1,9 @@
 # use this like following
 # incus launch images:debian/13/cloud sys-deb13-dev9 < debian_cloudinit.yml
 config:
+  limits.cpu: "1"
+  limits.memory: 1GiB
+  security.secureboot: "false"
   cloud-init.user-data: |
     #cloud-config
     users:

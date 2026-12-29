@@ -1,4 +1,7 @@
 config:
+  limits.cpu: "1"
+  limits.memory: 1GiB
+  security.secureboot: "false"
   cloud-init.user-data: |
     #cloud-config
     users:

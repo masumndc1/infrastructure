@@ -1,0 +1,33 @@
+---
+- hosts: compute:hypervisors
+  become: true
+  gather_facts: true
+  ignore_errors: true
+
+  tasks:
+    - name: get list of all containers
+      command:
+        cmd: 'incus list -f csv'
+      register: container_list
+      changed_when: false
+
+    - name: place cloud init file
+      ansible.builtin.copy:
+        src: files/{{ item.cloud_init }}
+        dest: /tmp/{{ item.cloud_init }}
+        mode: '0644'
+      with_items:
+        - "{{ incus_vms }}"
+
+    - name: start vms
+      command:
+        argv:
+          - incus
+          - launch
+          - "local:{{ item.os }}"
+          - "{{ item.name }}"
+        stdin: "{{ lookup ('file', item.cloud_init ) }}"
+      when:
+        - 'item.name not in container_list.stdout'
+      with_items:
+        - "{{ incus_vms }}"

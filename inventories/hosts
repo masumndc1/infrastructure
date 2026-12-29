@@ -21,8 +21,7 @@ localhost
 [compute]
 ubu-incus
 debian13
-cloud-ubu
-cloud-hpc
+ebpf ansible_user=masum
 
 [jenkins]
 jenkin
@@ -97,6 +96,7 @@ jumphost1
 jumphost2
 lap-asus
 lap-lenovo
+lap-t460s
 
 [hypervisors]
 lap-asus
@@ -105,6 +105,7 @@ lap-lenovo
 lap-macmini
 lap-macpro
 lap-thinkpad
+lap-t460s
 colima
 
 [laptops]
@@ -114,7 +115,7 @@ lap-lenovo
 lap-thinkpad
 lap-t460s
 lap-thinkcenter
-lap-freebsd
+lap-freebsd ansible_python_interpreter=/usr/local/bin/python3
 
 [kvms]
 lap-acer
@@ -122,11 +123,13 @@ lap-asus
 lap-lenovo
 lap-macmini
 lap-macpro
+lap-t460s
 
 [images]
 ubu-incus
 lap-asus
 lap-lenovo
+lap-t460s
 lap-macmini
 lap-macpro
 debian13
@@ -151,12 +154,10 @@ lynis-ubu24-dev9
 openscap-ubu24-dev9
 ebpf-ubu24-dev9
 ebpf-alma9-dev9
+ebpf
 
 [localhosts:vars]
 ansible_connection=local
-
-[lap-freebsd:vars]
-ansible_python_interpreter=/usr/local/bin/python3
 
 [all:vars]
 ansible_user = masum

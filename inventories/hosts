@@ -104,7 +104,7 @@ lap-acer
 lap-lenovo
 lap-macmini
 lap-macpro
-lap-thinkpad
+lap-t470s
 lap-t460s
 colima
 
@@ -112,7 +112,7 @@ colima
 lap-asus
 lap-acer
 lap-lenovo
-lap-thinkpad
+lap-t470s
 lap-t460s
 lap-thinkcenter
 lap-freebsd ansible_python_interpreter=/usr/local/bin/python3
@@ -123,12 +123,14 @@ lap-asus
 lap-lenovo
 lap-macmini
 lap-macpro
+lap-t470s
 lap-t460s
 
 [images]
 ubu-incus
 lap-asus
 lap-lenovo
+lap-t470s
 lap-t460s
 lap-macmini
 lap-macpro
